@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.FootballArchiveMapper">
+    <!-- 阶段、名称和比分直接取自本场与所属届次。 -->
+    <sql id="matchFields">
+        m.id, m.match_date, c.name AS competition, s.name AS season, m.stage,
+        m.home_team_id, h.name AS home_name, h.logo AS home_logo, m.home_score,
+        m.away_team_id, a.name AS away_name, a.logo AS away_logo, m.away_score, m.stadium
+    </sql>
+    <sql id="published">
+        FROM football_match m
+        JOIN football_season s ON s.id=m.season_id
+        JOIN football_competition c ON c.id=s.competition_id
+        JOIN football_team h ON h.id=m.home_team_id
+        JOIN football_team a ON a.id=m.away_team_id
+        WHERE m.published=1
+    </sql>
+    <select id="matches" resultType="com.sky.vo.FootballMatchVO">
+        SELECT <include refid="matchFields"/>
+        <include refid="published"/>
+        AND m.match_date BETWEEN CONCAT(#{year}, '-01-01') AND CONCAT(#{year}, '-12-31')
+        AND c.name=#{competition}
+        ORDER BY m.match_date, m.id
+    </select>
+    <select id="match" resultType="com.sky.vo.FootballMatchVO">
+        SELECT <include refid="matchFields"/>, m.summary
+        <include refid="published"/> AND m.id=#{id}
+    </select>
+
+    <sql id="appearance">
+        l.player_id, l.team_id, l.starter, l.shirt_number, l.position_name, p.name, p.avatar
+    </sql>
+    <sql id="publishedLineup">
+        FROM football_lineup l
+        JOIN football_match m ON m.id=l.match_id AND m.published=1
+        JOIN football_player p ON p.id=l.player_id
+    </sql>
+    <select id="lineup" resultType="com.sky.vo.FootballPlayerVO">
+        SELECT <include refid="appearance"/>
+        <include refid="publishedLineup"/>
+        WHERE m.id=#{matchId} ORDER BY l.starter DESC, l.id
+    </select>
+    <select id="player" resultType="com.sky.vo.FootballPlayerVO">
+        SELECT <include refid="appearance"/>, p.original_name, p.nationality, p.birth_date, p.bio,
+               t.name AS team_name, m.match_date, s.name AS season
+        <include refid="publishedLineup"/>
+        JOIN football_team t ON t.id=l.team_id
+        JOIN football_season s ON s.id=m.season_id
+        WHERE m.id=#{matchId} AND l.player_id=#{playerId}
+    </select>
+</mapper>

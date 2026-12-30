@@ -16,6 +16,9 @@ server:
 
 # 本机联调允许已登录的账号管理用户。恢复限制时开启校验并指定 CWY_ADMIN_USER_ID。
 cwy:
+  football:
+    # 留空时从本机静态目录读取。迁移后填 https://img.你的域名，保留原对象路径。
+    asset-base-url: ${CWY_FOOTBALL_ASSET_BASE_URL:}
   admin:
     require-admin-id: ${CWY_REQUIRE_ADMIN_ID:false}
 
