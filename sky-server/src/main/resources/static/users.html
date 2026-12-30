@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · S03</title>
+  <!-- HTML 负责结构，CSS 负责显示，JS 负责调用管理接口。 -->
+  <link rel="stylesheet" href="/users.css">
+  <script src="/users.js" defer></script>
+</head>
+<body>
+<main>
+  <!-- 保留回到上一课登录页的入口。 -->
+  <nav><a href="/">← 注册与登录</a><span id="identity">正在读取会话…</span></nav>
+  <header>
+    <div><small>S03 / 管理端</small><h1>用户管理</h1></div>
+    <button id="add" class="primary" hidden>＋ 新增用户</button>
+  </header>
+  <!-- 未登录、未授权或接口失败时给出说明。 -->
+  <p id="notice" role="status">正在加载用户…</p>
+  <section id="access" hidden>
+    <h2>如何进入用户管理</h2>
+    <p>请先<a href="/">注册或登录</a>，再打开用户管理。本机练习默认允许所有已登录账号管理用户。</p>
+    <p>如果后端已开启管理员编号校验，请使用指定的账号登录。</p>
+  </section>
+  <!-- 先隐藏数据区，接口确认权限后再显示。 -->
+  <section id="list" hidden>
+    <form id="search">
+      <input type="search" id="keyword" aria-label="账号关键词" placeholder="按账号搜索" maxlength="64">
+      <button class="primary">查询</button>
+      <button type="reset">重置</button>
+    </form>
+    <!-- 用户输入通过 JS 的 textContent 放进单元格。 -->
+    <div class="scroll">
+      <table aria-label="用户列表">
+        <thead><tr><th>用户 ID</th><th>账号</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>没有匹配的账号，请更换关键词或重置查询。</p>
+    <!-- 统计数据由后端分页结果提供。 -->
+    <footer>
+      <span id="total"></span>
+      <div class="actions">
+        <button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button>
+      </div>
+    </footer>
+  </section>
+</main>
+<!-- 新增、编辑和删除共用一个对话框，按操作显示所需字段。 -->
+<dialog id="editor" aria-labelledby="title">
+  <form id="editForm">
+    <h2 id="title"></h2>
+    <p id="detail"></p>
+    <label id="nameField">账号
+      <input id="username" maxlength="64" autocomplete="off" required>
+    </label>
+    <label id="pwdField">初始密码
+      <input id="password" type="password" autocomplete="new-password" required>
+    </label>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button id="cancel" type="button">取消</button>
+      <button id="save" class="primary">保存</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

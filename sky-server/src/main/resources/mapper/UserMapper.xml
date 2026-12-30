@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 写 Java 接口的完整名称，下面的 id 写方法名。 -->
+<mapper namespace="com.sky.mapper.UserMapper">
+
+    <!-- 注册只写入账号和摘要，编号和创建时间由 MySQL 填写。 -->
+    <insert id="insert">
+        INSERT INTO `user` (username, password_hash)
+        VALUES (#{username}, #{passwordHash})
+    </insert>
+
+    <!-- 登录时根据账号查出记录，密码摘要仅供业务层比对。 -->
+    <select id="getByUsername" resultType="com.sky.entity.User">
+        SELECT id, username, password_hash, create_time
+        FROM `user` WHERE username = #{username}
+    </select>
+
+    <!-- 刷新时按会话中的编号查用户，无需再读取密码摘要。 -->
+    <select id="getById" resultType="com.sky.entity.User">
+        SELECT id, username, create_time
+        FROM `user` WHERE id = #{id}
+    </select>
+
+    <!-- 按 UserLoginVO 构造参数顺序取三列，列表不读取密码摘要。 -->
+    <select id="pageQuery" resultType="com.sky.vo.UserLoginVO">
+        SELECT id, username, create_time
+        FROM `user`
+        <where>
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 只更新账号，编号决定更新哪一行。 -->
+    <update id="update">
+        UPDATE `user` SET username = #{username}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 按主键删除一行，保留其他用户。 -->
+    <delete id="deleteById">
+        DELETE FROM `user` WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,44 @@
+# 内嵌服务器的配置。
+server:
+  # 浏览器访问小皮登录练习的端口。
+  port: 8081
+  # 登录练习只在本机开放。
+  address: 127.0.0.1
+  servlet:
+    session:
+      # 30 分钟没有请求后，此次登录失效。
+      timeout: 30m
+      cookie:
+        # 区分本机其他项目的登录会话。
+        name: CWY_XIAOPI_SESSION
+        http-only: true
+        same-site: strict
+
+# 本机联调允许已登录的账号管理用户。恢复限制时开启校验并指定 CWY_ADMIN_USER_ID。
+cwy:
+  admin:
+    require-admin-id: ${CWY_REQUIRE_ADMIN_ID:false}
+
+spring:
+  main:
+    # 沿用 CQWM 配置，兼容 PageHelper 1.3.0 自动配置中的循环依赖。
+    allow-circular-references: true
+  config:
+    # 密码单独放在当前用户目录，也可以在 IDEA 里设置同名环境变量。
+    import: "optional:file:${user.home}/.cwy-kehuduan/xiaopi/connection.properties"
+  datasource:
+    # 连接小皮里已经建好的 cwy_mysql 库。
+    url: "jdbc:mysql://127.0.0.1:3306/cwy_mysql?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"
+    username: chenweiyu
+    password: ${CWY_XIAOPI_PASSWORD}
+  sql:
+    init:
+      # 直接使用已有的 user 表，启动时跳过建表和数据初始化脚本。
+      mode: never
+
+mybatis:
+  # 加载 resources/mapper 下的 SQL 映射。
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    # 把表里的 password_hash 和 create_time 映射到 Java 的驼峰字段。
+    map-underscore-to-camel-case: true

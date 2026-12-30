@@ -1,0 +1,5 @@
+# 兼容教程里设置了 SPRING_CONFIG_NAME=xiaopi 的 IDEA 运行配置。
+spring:
+  config:
+    # 所有启动方式共用同一份数据库配置。
+    import: "classpath:application.yml"

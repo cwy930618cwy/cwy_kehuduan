@@ -1,0 +1,56 @@
+/* 页面沿用登录课的浅灰底、深蓝文字和绿色主按钮。 */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f3f5f8; color: #182c41; font: 16px/1.6 system-ui,"Microsoft YaHei",sans-serif }
+main { width: min(1040px,92%); margin: 32px auto }
+a, small, #notice { color: #006854 }
+a { font-weight: 600; text-underline-offset: 4px }
+nav, header, footer, #search, .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+nav, header, footer { justify-content: space-between }
+nav, footer, #detail { color: #53697d; font-size: 14px }
+header { margin-top: 32px }
+small { font-weight: 700; letter-spacing: 1px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 32px }
+h2 { font-size: 22px }
+p { overflow-wrap: anywhere }
+#notice { min-height: 36px; margin: 4px 0 8px }
+#notice.failure, #error, .remove { color: #ae3528 }
+
+/* 搜索栏和表格在同一块白色区域内。 */
+section, dialog { background: white; border: 1px solid #dce4ec; border-radius: 16px; overflow: hidden }
+#access, #search, footer, #editForm { padding: 24px }
+#access p, #detail { margin-top: 10px }
+input, button { font: inherit; color: inherit; background: white; border: 1px solid #bfccd7; border-radius: 8px; padding: 8px 15px }
+button { cursor: pointer; font-weight: 600; color: #155854 }
+button:hover { background: #eef7f6 }
+button:disabled { opacity: .48; cursor: not-allowed }
+:focus-visible { outline: 3px solid #5bbcb4; outline-offset: 2px }
+.primary { background: #007561; border-color: #007561; color: white }
+.primary:hover { background: #005a4c }
+#keyword { width: min(340px,100%); background: #fbfcfe }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; min-width: 660px; text-align: left }
+th, td { padding: 14px 22px; border-bottom: 1px solid #e2e9ef; white-space: nowrap }
+th { font-size: 14px; color: #48627b; background: #edf3f8 }
+td:nth-child(2) { font-weight: 600; max-width: 320px; white-space: normal; overflow-wrap: anywhere }
+td:last-child, th:last-child { text-align: right }
+td button { padding: 4px 8px; border: none; font-size: 14px }
+#empty { text-align: center; color: #53697d; padding: 36px 16px }
+footer button { padding: 5px 12px }
+
+/* 弹窗里只强调当前操作，删除前单独显示红色确认按钮。 */
+dialog { color: inherit; width: min(440px,94%); padding: 0; overflow: auto }
+dialog::backdrop { background: #0e294866 }
+label { display: block; font-weight: 600; margin-top: 16px }
+label input { display: block; margin-top: 6px; width: 100%; font-weight: 400 }
+#error { min-height: 36px; margin-top: 10px }
+dialog .actions { justify-content: flex-end }
+.danger { background: #b33429; color: white; border-color: #b33429 }
+.danger:hover { background: #8e281c }
+@media (max-width: 620px) {
+  main { margin: 18px auto }
+  #access, #search, footer, #editForm { padding: 16px }
+  #keyword { width: 100% }
+  code { overflow-wrap: anywhere }
+}

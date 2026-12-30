@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- 当前 POM 使用的模型版本。 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 从 Spring Boot 父工程继承依赖和构建插件的版本配置。 -->
+    <parent>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <groupId>org.springframework.boot</groupId>
+        <version>2.7.3</version>
+    </parent>
+
+    <!-- 三个子模块通过组名、项目名和版本号找到这份父 POM。 -->
+    <groupId>com.sky</groupId>
+    <artifactId>sky-take-out</artifactId>
+    <!-- 根工程负责组织模块，自己不生成业务 JAR。 -->
+    <packaging>pom</packaging>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- 每完成一个子模块的 pom.xml，就在下面登记它的目录名。 -->
+    <modules>
+        <module>sky-common</module>
+        <module>sky-pojo</module>
+        <module>sky-server</module>
+    </modules>
+
+    <!-- 和 CQWM 一样，集中保存 Lombok 版本号。 -->
+    <properties>
+        <lombok>1.18.30</lombok>
+        <!-- 沿用 CQWM 的分页插件版本。 -->
+        <pagehelper>1.3.0</pagehelper>
+    </properties>
+
+    <!-- 这里只约定版本。子模块在自己的 dependencies 中声明使用 Lombok。 -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok}</version>
+            </dependency>
+            <!-- 管理分页版本，由 sky-server 引入。 -->
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>
