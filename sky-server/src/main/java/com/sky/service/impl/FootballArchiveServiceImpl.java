@@ -8,6 +8,8 @@ import com.github.pagehelper.PageHelper;
 import com.sky.mapper.FootballArchiveMapper;
 import com.sky.service.FootballArchiveService;
 import com.sky.service.FootballAssets;
+import com.sky.service.FootballFormationService;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +22,7 @@ public class FootballArchiveServiceImpl implements FootballArchiveService {
     // 注入只读查询
     private final FootballArchiveMapper mapper;
     private final FootballAssets assets;
+    private final FootballFormationService formations;
 
     // 每页返回二十场
     @Override
@@ -38,6 +41,9 @@ public class FootballArchiveServiceImpl implements FootballArchiveService {
         if (match != null) {
             match.setLineup(mapper.lineup(id));
             match.getLineup().forEach(this::resolveAvatar);
+            Set<String> codes = formations.codes();
+            match.setHomeFormation(formations.resolve(id, match.getHomeTeamId(), match.getLineup(), codes));
+            match.setAwayFormation(formations.resolve(id, match.getAwayTeamId(), match.getLineup(), codes));
         }
         return match;
     }

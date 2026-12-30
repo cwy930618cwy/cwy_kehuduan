@@ -8,7 +8,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import com.github.pagehelper.Page;
 
-// MyBatis 通过同名 XML 操作六张足球表。
+// MyBatis 通过同名 XML 操作足球档案。
 @Mapper
 public interface FootballMapper {
     // 读取赛事选项

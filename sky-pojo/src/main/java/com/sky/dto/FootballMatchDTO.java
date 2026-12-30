@@ -3,6 +3,7 @@ package com.sky.dto;
 import lombok.Data;
 import java.time.LocalDate;
 import com.sky.entity.FootballLineup;
+import com.sky.vo.FootballFormationVO;
 import java.util.List;
 
 // 管理端比赛表单，整场提交。
@@ -36,4 +37,6 @@ public class FootballMatchDTO {
     private Integer version;
     // 本场双方阵容，列表页不加载
     private List<FootballLineup> lineup;
+    private FootballFormationVO homeFormation;
+    private FootballFormationVO awayFormation;
 }

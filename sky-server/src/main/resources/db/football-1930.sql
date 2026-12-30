@@ -41,6 +41,9 @@ https://www.national-football-teams.com/matches/report/14714/-.html
 https://inside.fifa.com/tournaments/mens/worldcup/1930uruguay/news/lucien-laurent-the-first-world-cup-goalscorer', 1
 WHERE @seed;
 SET @fixture = LAST_INSERT_ID();
+-- 法国足协比赛记录 https://www.fff.fr/selection/matchs/2511-mexique-france.html
+INSERT INTO football_match_formation (match_id, team_id, code)
+SELECT @fixture, @fr, '4-3-3' WHERE @seed;
 
 INSERT INTO roster_19300713 VALUES
     (1, '法国', '亚历克西·泰波', 'Alexis Thépot', '1906-07-30', '门将', '法国首发门将，比赛中因伤退场，尚特雷尔接替他守门。'),
@@ -77,6 +80,8 @@ FROM roster_19300713 WHERE @seed ORDER BY seq;
 INSERT INTO football_lineup (match_id, team_id, player_id, starter, position_name)
 SELECT @fixture, IF(r.team='法国', @fr, @mx), p.id, 1, r.position_name
 FROM roster_19300713 r JOIN football_player p ON p.original_name = r.original_name AND p.nationality = r.team
-WHERE @seed ORDER BY r.seq;
+-- 法国足协记录两侧为尚特雷尔、维拉普拉纳，马希诺居中。只调整首发排列，不改素材编号。
+WHERE @seed ORDER BY CASE r.seq WHEN 4 THEN 2 WHEN 2 THEN 3 WHEN 3 THEN 4
+                              WHEN 10 THEN 11 WHEN 11 THEN 10 ELSE r.seq END;
 COMMIT;
 DROP TEMPORARY TABLE roster_19300713;

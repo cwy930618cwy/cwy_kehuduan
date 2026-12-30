@@ -1,4 +1,4 @@
--- 在当前项目库执行一次。只创建足球档案的六张表，不由应用启动时自动执行。
+-- 在当前项目库手动执行。已有的表和业务记录保留，自动补齐阵型模板。
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS football_competition (
@@ -74,3 +74,59 @@ CREATE TABLE IF NOT EXISTS football_lineup (
     FOREIGN KEY (team_id) REFERENCES football_team(id),
     FOREIGN KEY (player_id) REFERENCES football_player(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='当场阵容';
+
+-- 阵型按从后场到前场的顺序存人数，门将单列。可在已有的足球档案上重复执行。
+CREATE TABLE IF NOT EXISTS football_formation (
+    code VARCHAR(16) PRIMARY KEY COMMENT '各排人数，不含门将',
+    category VARCHAR(16) NOT NULL COMMENT '选择器分组',
+    sort_order SMALLINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='可复用的比赛阵型';
+
+CREATE TABLE IF NOT EXISTS football_match_formation (
+    match_id BIGINT NOT NULL,
+    team_id BIGINT NOT NULL,
+    code VARCHAR(16) NOT NULL,
+    PRIMARY KEY (match_id, team_id),
+    FOREIGN KEY (match_id) REFERENCES football_match(id),
+    FOREIGN KEY (team_id) REFERENCES football_team(id),
+    FOREIGN KEY (code) REFERENCES football_formation(code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='仅记录明确选择的阵型，自动排阵不写入';
+
+INSERT INTO football_formation (code, category, sort_order) VALUES
+    ('4-2-3-1', '四后卫', 101),
+    ('4-3-3', '四后卫', 102),
+    ('4-4-2', '四后卫', 103),
+    ('4-1-4-1', '四后卫', 104),
+    ('4-4-1-1', '四后卫', 105),
+    ('4-1-2-1-2', '四后卫', 106),
+    ('4-3-1-2', '四后卫', 107),
+    ('4-2-2-2', '四后卫', 108),
+    ('4-3-2-1', '四后卫', 109),
+    ('4-1-2-3', '四后卫', 110),
+    ('4-2-1-3', '四后卫', 111),
+    ('4-5-1', '四后卫', 112),
+    ('4-1-3-2', '四后卫', 113),
+    ('4-2-4', '四后卫', 114),
+    ('3-4-2-1', '三后卫', 201),
+    ('3-5-2', '三后卫', 202),
+    ('3-4-3', '三后卫', 203),
+    ('3-4-1-2', '三后卫', 204),
+    ('3-1-4-2', '三后卫', 205),
+    ('3-5-1-1', '三后卫', 206),
+    ('3-2-4-1', '三后卫', 207),
+    ('3-2-3-2', '三后卫', 208),
+    ('3-1-3-3', '三后卫', 209),
+    ('3-3-3-1', '三后卫', 210),
+    ('3-3-1-3', '三后卫', 211),
+    ('3-2-5', '三后卫', 212),
+    ('5-3-2', '五后卫', 301),
+    ('5-4-1', '五后卫', 302),
+    ('5-2-3', '五后卫', 303),
+    ('5-2-2-1', '五后卫', 304),
+    ('5-3-1-1', '五后卫', 305),
+    ('5-2-1-2', '五后卫', 306),
+    ('2-3-5', '历史阵型', 401),
+    ('3-2-2-3', '历史阵型', 402),
+    ('2-3-2-3', '历史阵型', 403),
+    ('2-3-3-2', '历史阵型', 404)
+ON DUPLICATE KEY UPDATE code=football_formation.code;

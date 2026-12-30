@@ -39,4 +39,6 @@ public class FootballMatchVO {
     private String summary;
     // 详情页加载本场阵容
     private List<FootballPlayerVO> lineup;
+    private FootballFormationVO homeFormation;
+    private FootballFormationVO awayFormation;
 }

@@ -17,4 +17,6 @@ public class FootballCatalogVO {
     private List<FootballTeam> teams;
     // 可重复选用的球员资料
     private List<FootballPlayer> players;
+    // 两队共用同一套可选阵型
+    private List<FootballFormation> formations;
 }

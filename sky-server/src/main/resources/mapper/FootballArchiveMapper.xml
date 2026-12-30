@@ -28,7 +28,7 @@
     </select>
 
     <sql id="appearance">
-        l.player_id, l.team_id, l.starter, l.shirt_number, l.position_name, p.name, p.avatar
+        l.player_id, l.team_id, l.starter, l.shirt_number, l.position_name, l.pitch_x, l.pitch_y, p.name, p.avatar
     </sql>
     <sql id="publishedLineup">
         FROM football_lineup l

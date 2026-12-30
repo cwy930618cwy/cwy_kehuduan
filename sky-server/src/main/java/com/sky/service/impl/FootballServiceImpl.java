@@ -9,6 +9,7 @@ import com.sky.vo.FootballCatalogVO;
 import com.sky.mapper.FootballMapper;
 import com.sky.service.FootballService;
 import com.sky.service.FootballAssets;
+import com.sky.service.FootballFormationService;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import lombok.RequiredArgsConstructor;
@@ -24,13 +25,14 @@ public class FootballServiceImpl implements FootballService {
     // 注入足球表的读写接口
     private final FootballMapper mapper;
     private final FootballAssets assets;
+    private final FootballFormationService formations;
 
     // 管理端初始化选择器
     @Override
     public FootballCatalogVO catalog() {
         List<FootballPlayer> players = mapper.players();
         players.forEach(player -> player.setAvatarUrl(assets.url(player.getAvatar())));
-        return new FootballCatalogVO(mapper.competitions(), mapper.seasons(), mapper.teams(), players);
+        return new FootballCatalogVO(mapper.competitions(), mapper.seasons(), mapper.teams(), players, formations.templates());
     }
 
     // 清理并校验档案名称
@@ -108,6 +110,9 @@ public class FootballServiceImpl implements FootballService {
         FootballMatchDTO item = mapper.match(id);
         Assert.notNull(item, "比赛不存在");
         item.setLineup(mapper.lineup(id, null));
+        Set<String> codes = formations.codes();
+        item.setHomeFormation(formations.resolve(id, item.getHomeTeamId(), item.getLineup(), codes));
+        item.setAwayFormation(formations.resolve(id, item.getAwayTeamId(), item.getLineup(), codes));
         return item;
     }
 
@@ -148,6 +153,7 @@ public class FootballServiceImpl implements FootballService {
             Assert.isTrue(mapper.updateMatch(item) == 1, "比赛已变更，请刷新后再编辑");
             mapper.clearLineup(item.getId());
         }
+        formations.save(item);
         if (!item.getLineup().isEmpty()) mapper.insertLineup(item);
         return item.getId();
     }
