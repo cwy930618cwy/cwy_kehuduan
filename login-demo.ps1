@@ -57,6 +57,12 @@ if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActi
     Write-Host 'Port 8081 is in use. If SkyApplication is already running, open http://127.0.0.1:8081/'
     return
 }
+# 编译前压缩新放入的球员头像，检查数据库和停止服务时不改文件。
+try {
+    & (Join-Path $PSScriptRoot 'tools\CompressAvatars.ps1')
+} catch {
+    Write-Warning "Avatar compression skipped: $($_.Exception.Message)"
+}
 # 直接编译完成版，使用本机已有的依赖，不要求先生成 Spring Boot 可执行包。
 $java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin\java.exe' } else { 'java.exe' }
 $repo = Join-Path $env:USERPROFILE '.m2\repository'
