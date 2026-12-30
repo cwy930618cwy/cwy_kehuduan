@@ -2,3 +2,4 @@
 .idea
 *.iml
 *.class
+/tools/CompressAvatars.ps1
