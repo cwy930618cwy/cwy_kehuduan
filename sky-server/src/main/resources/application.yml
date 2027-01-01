@@ -22,6 +22,15 @@ cwy:
   admin:
     require-admin-id: ${CWY_REQUIRE_ADMIN_ID:false}
 
+# DeepSeek 一句话查货的 AI 配置，密钥放在本机 connection.properties。
+deepseek:
+  # 从环境变量读取，未配置时空串，客户端自动降级为正则提取单号。
+  api-key: ${DEEPSEEK_API_KEY:}
+  # OpenAI 兼容接口地址。
+  base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+  # 选便宜且支持 tools 的对话模型。
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+
 spring:
   main:
     # 沿用 CQWM 配置，兼容 PageHelper 1.3.0 自动配置中的循环依赖。

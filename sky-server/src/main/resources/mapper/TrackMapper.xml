@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace 写 Java 接口的完整名称，下面的 id 写方法名。 -->
+<mapper namespace="com.sky.mapper.TrackMapper">
+
+    <!-- Demo 阶段按单号查自己库里的 mock 轨迹，后续替换真实数据源时只改这一处查询。 -->
+    <select id="getByNumber" resultType="com.sky.entity.Track">
+        SELECT id, tracking_number, status, last_route, updated_at
+        FROM `track`
+        WHERE tracking_number = #{number}
+        ORDER BY updated_at DESC, id DESC
+        LIMIT 1
+    </select>
+</mapper>
